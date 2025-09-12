@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist - FITCORE</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* Custom styles to extend Tailwind */
+        body {
+            font-family: 'couture-bold';
+            background-color: #f8f9fa;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            font-family: 'STRIGER';
+        }
+        /* Style for the hover image effect */
+        .product-card .hover-image {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .product-card:hover .hover-image {
+            display: block;
+        }
+        .product-card:hover .default-image {
+            opacity: 0;
+        }
+        .wishlist-icon {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .wishlist-icon.active {
+            color: #ef4444; /* red-500 */
+            transform: scale(1.1);
+        }
+        /* Style for selected color/size buttons */
+        .option-btn.selected {
+            background-color: #1f2937; /* gray-800 */
+            color: #ffffff;
+            border-color: #1f2937;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+   <!-- Header Section -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 pr-0">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Left side: Search Bar (hidden on small screens) -->
+        <div class="hidden md:flex items-center space-x-2 bg-gray-100 px-3 py-3 rounded-full -ml-20">
+          <i class="fas fa-search text-gray-400"></i>
+          <input type="text" placeholder="Search..." class="bg-transparent focus:outline-none text-sm w-48" />
+        </div>
+
+        <!-- Center: Logo -->
+
+        <button class="logo text-black-900 text-10xl font-bold focus:outline-none" aria-label="Home" onclick="location.href='index.html'">
+            FITCORE
+        </button>
+
+        <!-- Right side: Buttons -->
+        <div class="flex items-center space-x-16 -mr-16">
+          <button class="text-black-900 hover:text-gray-600 text-2xl" aria-label="Shopping Cart">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+          <button class="text-black-900 hover:text-gray-600 text-2xl" aria-label="Wishlist">
+            <i class="fas fa-heart"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 pt-20 py-8 md:py-12">
+        
+        <!-- Wishlist Header -->
+        <div class="mb-8 text-center md:text-left">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Wishlist</h1>
+            <p class="text-gray-500 mt-1">Your favorite items, all in one place.</p>
+        </div>
+
+        <!-- Bestsellers Section -->
+        <section class="bestsellers">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Bestsellers You Might Like</h2>
+            
+            <!-- Grid for Wishlist Items -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- Product Card 1 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <div class="relative group">
+                        <!-- Image container -->
+                        <div class="relative w-full" style="padding-top: 125%;"> <!-- Aspect ratio container -->
+                             <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/Copy of DSC02262 4.JPG" alt="Athleisure T-shirt" class="default-image absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-300">
+                             <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/Copy of DSC02284 2.JPG" alt="Athleisure T-shirt Hover" class="hover-image absolute top-0 left-0 w-full h-full object-cover">
+                        </div>
+                        <!-- Wishlist Heart Icon -->
+                        <button class="wishlist-toggle absolute top-3 right-3 bg-white/80 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center text-gray-700 hover:text-red-500 text-xl">
+                           <i class="far fa-heart wishlist-icon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg mb-2">ATHLEISURE T-SHIRT</h3>
+                        
+                        <!-- Color Options -->
+                        <div class="mb-3">
+                            <p class="text-sm font-semibold text-gray-600 mb-1">Color:</p>
+                            <div class="flex space-x-2 color-options">
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">Black</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">Charcoal Grey</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Size Options -->
+                        <div class="mb-4">
+                            <p class="text-sm font-semibold text-gray-600 mb-1">Size:</p>
+                            <div class="flex space-x-2 size-options">
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">M</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">L</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">XL</button>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <p class="text-lg font-bold mb-4">Rs. 1599/-</p>
+                        
+                        <!-- Quantity Selector -->
+                        <div class="flex items-center justify-center space-x-4 mb-4">
+                            <button class="quantity-btn minus-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center text-lg font-bold hover:bg-gray-300 transition">-</button>
+                            <span class="quantity-value text-lg font-semibold">1</span>
+                            <button class="quantity-btn plus-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center text-lg font-bold hover:bg-gray-300 transition">+</button>
+                        </div>
+                        
+                        <!-- Add to Cart Button -->
+                        <button class="w-full mt-auto bg-gray-800 text-white py-2.5 rounded-full font-semibold hover:bg-black transition-colors duration-300" onclick="location.href='addtocart.html'">Add To Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <div class="relative group">
+                        <!-- Image container -->
+                        <div class="relative w-full" style="padding-top: 125%;"> <!-- Aspect ratio container -->
+                             <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC01634.JPG" alt="Athleisure T-shirt" class="default-image absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-300">
+                             <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC01642.JPG" alt="Athleisure T-shirt Hover" class="hover-image absolute top-0 left-0 w-full h-full object-cover">
+                        </div>
+                        <!-- Wishlist Heart Icon -->
+                        <button class="wishlist-toggle absolute top-3 right-3 bg-white/80 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center text-gray-700 hover:text-red-500 text-xl">
+                           <i class="far fa-heart wishlist-icon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg mb-2">Athleisure Tank</h3>
+                        
+                        <!-- Color Options -->
+                        <div class="mb-3">
+                            <p class="text-sm font-semibold text-gray-600 mb-1">Color:</p>
+                            <div class="flex space-x-2 color-options">
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">Black</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">White</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Size Options -->
+                        <div class="mb-4">
+                            <p class="text-sm font-semibold text-gray-600 mb-1">Size:</p>
+                            <div class="flex space-x-2 size-options">
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">M</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">L</button>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <p class="text-lg font-bold mb-4">Rs. 1299/-</p>
+                        
+                        <!-- Quantity Selector -->
+                        <div class="flex items-center justify-center space-x-4 mb-4">
+                            <button class="quantity-btn minus-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center text-lg font-bold hover:bg-gray-300 transition">-</button>
+                            <span class="quantity-value text-lg font-semibold">1</span>
+                            <button class="quantity-btn plus-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center text-lg font-bold hover:bg-gray-300 transition">+</button>
+                        </div>
+                        
+                        <!-- Add to Cart Button -->
+                        <button class="w-full mt-auto bg-gray-800 text-white py-2.5 rounded-full font-semibold hover:bg-black transition-colors duration-300" onclick="location.href='addtocart.html'">Add To Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <div class="relative group">
+                        <!-- Image container -->
+                        <div class="relative w-full" style="padding-top: 125%;"> <!-- Aspect ratio container -->
+                             <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/Oversized Long Sleeve Tee (1).JPG" alt="Athleisure T-shirt" class="default-image absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-300">
+                             <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/Oversized Long Sleeve Tee.JPG" alt="Athleisure T-shirt Hover" class="hover-image absolute top-0 left-0 w-full h-full object-cover">
+                        </div>
+                        <!-- Wishlist Heart Icon -->
+                        <button class="wishlist-toggle absolute top-3 right-3 bg-white/80 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center text-gray-700 hover:text-red-500 text-xl">
+                           <i class="far fa-heart wishlist-icon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg mb-2">Long Sleeve Tee</h3>
+                        
+                        <!-- Color Options -->
+                        <div class="mb-3">
+                            <p class="text-sm font-semibold text-gray-600 mb-1">Color:</p>
+                            <div class="flex space-x-2 color-options">
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">Black</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">Charcoal Grey</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Size Options -->
+                        <div class="mb-4">
+                            <p class="text-sm font-semibold text-gray-600 mb-1">Size:</p>
+                            <div class="flex space-x-2 size-options">
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">M</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">L</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">XL</button>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <p class="text-lg font-bold mb-4">Rs. 1999/-</p>
+                        
+                        <!-- Quantity Selector -->
+                        <div class="flex items-center justify-center space-x-4 mb-4">
+                            <button class="quantity-btn minus-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center text-lg font-bold hover:bg-gray-300 transition">-</button>
+                            <span class="quantity-value text-lg font-semibold">1</span>
+                            <button class="quantity-btn plus-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center text-lg font-bold hover:bg-gray-300 transition">+</button>
+                        </div>
+                        
+                        <!-- Add to Cart Button -->
+                        <button class="w-full mt-auto bg-gray-800 text-white py-2.5 rounded-full font-semibold hover:bg-black transition-colors duration-300" onclick="location.href='addtocart.html'">Add To Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                    <div class="relative group">
+                        <!-- Image container -->
+                        <div class="relative w-full" style="padding-top: 125%;"> <!-- Aspect ratio container -->
+                             <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC02227-fotor-2025051219198.JPG" alt="Athleisure T-shirt" class="default-image absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-300">
+                             <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC02150-fotor-20250512191551 2.JPG" alt="Athleisure T-shirt Hover" class="hover-image absolute top-0 left-0 w-full h-full object-cover">
+                        </div>
+                        <!-- Wishlist Heart Icon -->
+                        <button class="wishlist-toggle absolute top-3 right-3 bg-white/80 backdrop-blur-sm rounded-full w-10 h-10 flex items-center justify-center text-gray-700 hover:text-red-500 text-xl">
+                           <i class="far fa-heart wishlist-icon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-bold text-lg mb-2">Athleisure Shorts</h3>
+                        
+                        <!-- Color Options -->
+                        <div class="mb-3">
+                            <p class="text-sm font-semibold text-gray-600 mb-1">Color:</p>
+                            <div class="flex space-x-2 color-options">
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">Black</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Size Options -->
+                        <div class="mb-4">
+                            <p class="text-sm font-semibold text-gray-600 mb-1">Size:</p>
+                            <div class="flex space-x-2 size-options">
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">M</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">L</button>
+                                <button class="option-btn border border-gray-300 rounded-full px-3 py-1 text-sm hover:bg-gray-200 transition">XL</button>
+                            </div>
+                        </div>
+
+                        <!-- Price -->
+                        <p class="text-lg font-bold mb-4">Rs. 849/-</p>
+                        
+                        <!-- Quantity Selector -->
+                        <div class="flex items-center justify-center space-x-4 mb-4">
+                            <button class="quantity-btn minus-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center text-lg font-bold hover:bg-gray-300 transition">-</button>
+                            <span class="quantity-value text-lg font-semibold">1</span>
+                            <button class="quantity-btn plus-btn bg-gray-200 text-gray-700 rounded-full w-8 h-8 flex items-center justify-center text-lg font-bold hover:bg-gray-300 transition">+</button>
+                        </div>
+                        
+                        <!-- Add to Cart Button -->
+                        <button class="w-full mt-auto bg-gray-800 text-white py-2.5 rounded-full font-semibold hover:bg-black transition-colors duration-300" onclick="location.href='addtocart.html'">Add To Cart</button>
+                    </div>
+                </div>
+
+                <!-- Add more product cards here -->
+
+            </div>
+        </section>
+    </main>
+    <!-- Footer Section -->
+  <footer class="bg-gray-900 text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center">
+        <div class="footer-column">
+          <h4 class="font-bold mb-4">Category</h4>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">Products</a>
+          <a href="#" class="block hover:underline text-sm text-gray-400">Bestsellers</a>
+        </div>
+        <div class="footer-column">
+          <h4 class="font-bold mb-4">Pages</h4>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">About Us</a>
+          <a href="#" class="block hover:underline text-sm text-gray-400">Wishlist</a>
+        </div>
+        <div class="footer-column">
+          <h4 class="font-bold mb-4">Legals</h4>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">SHIPPING POLICY</a>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">REFUND POLICY</a>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">PRIVACY POLICY</a>
+          <a href="#" class="block hover:underline text-sm text-gray-400">TERMS OF SERVICE</a>
+        </div>
+        <div class="footer-column">
+          <h4 class="font-bold mb-4">Socials</h4>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400" onclick="location.href='https://www.instagram.com/fitcoreathleisure?igsh=MXZrazd3cTB1NTE4Yg%3D%3D&utm_source=qr'">Instagram</a>
+          <a href="#" class="block hover:underline text-sm text-gray-400">Gmail</a>
+        </div>
+      </div>
+      <div class="text-center text-gray-500 text-sm mt-10 border-t border-gray-800 pt-6">
+        © 2024 FITCORE. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="hidden bg-green-500 text-white text-sm py-2 px-4 rounded-full shadow-lg">
+    Item added to cart!
+  </div>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const productCards = document.querySelectorAll('.product-card');
+
+            productCards.forEach(card => {
+                // --- Quantity Selector Logic ---
+                const plusBtn = card.querySelector('.plus-btn');
+                const minusBtn = card.querySelector('.minus-btn');
+                const quantityValue = card.querySelector('.quantity-value');
+                
+                let quantity = 1;
+
+                if(plusBtn && minusBtn && quantityValue) {
+                    plusBtn.addEventListener('click', () => {
+                        quantity++;
+                        quantityValue.textContent = quantity;
+                    });
+
+                    minusBtn.addEventListener('click', () => {
+                        if (quantity > 1) {
+                            quantity--;
+                            quantityValue.textContent = quantity;
+                        }
+                    });
+                }
+
+                // --- Wishlist Toggle Logic ---
+                const wishlistToggle = card.querySelector('.wishlist-toggle');
+                const wishlistIcon = card.querySelector('.wishlist-icon');
+                
+                if(wishlistToggle && wishlistIcon) {
+                    wishlistToggle.addEventListener('click', () => {
+                        const isWishlisted = wishlistIcon.classList.toggle('fas');
+                        wishlistIcon.classList.toggle('far');
+                        wishlistIcon.classList.toggle('active', isWishlisted);
+                    });
+                }
+
+                // --- Color & Size Selection Logic ---
+                const colorOptionContainer = card.querySelector('.color-options');
+                const sizeOptionContainer = card.querySelector('.size-options');
+
+                function setupOptionSelection(container) {
+                    if (!container) return;
+                    const buttons = container.querySelectorAll('.option-btn');
+                    buttons.forEach(button => {
+                        button.addEventListener('click', () => {
+                            // Deselect all buttons in the same group
+                            buttons.forEach(btn => btn.classList.remove('selected'));
+                            // Select the clicked button
+                            button.classList.add('selected');
+                        });
+                    });
+                }
+
+                setupOptionSelection(colorOptionContainer);
+                setupOptionSelection(sizeOptionContainer);
+            });
+        });
+        
+    </script>
+
+</body>
+</html>

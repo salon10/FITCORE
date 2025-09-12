@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FITCORE - Modern Athleisure</title>
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body class="text-gray-800">
+
+  <!-- Header Section -->
+  <header class="bg-white shadow-md sticky top-0 z-80">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 pr-0">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Left side: Search Bar (hidden on small screens) -->
+        <div class="hidden md:flex items-center space-x-2 bg-gray-100 px-3 py-3 rounded-full -ml-20">
+          <i class="fas fa-search text-gray-400"></i>
+          <input type="text" placeholder="Search..." class="bg-transparent focus:outline-none text-sm w-48" />
+        </div>
+
+        <!-- Center: Logo -->
+
+        <button class="logo text-black-900 text-10xl font-bold focus:outline-none" aria-label="Home" onclick="location.href='index.html'">
+            FITCORE
+        </button>
+
+        <!-- Right side: Buttons -->
+        <div class="flex items-center space-x-16 -mr-16">
+          <button class="text-black-900 hover:text-gray-600 text-2xl" aria-label="Shopping Cart">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+          <button class="text-black-900 hover:text-gray-600 text-2xl" aria-label="Wishlist" onclick="location.href='wishlist.html'">
+            <i class="fas fa-heart"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative h-[60vh] md:h-[80vh] bg-cover bg-center text-white" style="background-image: url('/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/Sweet moment.jpg')">
+      <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+      <div class="relative z-10 flex flex-col items-center justify-center h-full pr-16 text-center max-w-md ml-auto">
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight">Athleisure</h1>
+        <p class="mt-2 md:mt-2 text-lg md:text-xl font-light">Training Dept.</p>
+        <button class="mt-6 px-8 py-3 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition duration-300" onclick="location.href='index.html'">Shop Now</button>
+      </div>
+    </section>
+    
+    <!-- Product Sections Wrapper -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16">
+
+      <!-- Product 1: Athleisure T-Shirt -->
+      <section class="product-container grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div class="product-images grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/Copy of DSC02262 4.JPG" alt="Athleisure T-Shirt Front" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/Copy of DSC02284 2.JPG" alt="Athleisure T-Shirt Back" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+        </div>
+        <div class="product-details">
+          <h2 class="text-3xl font-bold mb-4 product-name">ATHLEISURE TSHIRT</h2>
+          <div class="variant-group mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Color :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-1 text-sm" data-group="color" data-value="Black">BLACK</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-1 text-sm" data-group="color" data-value="Charcoal Gray">CHARCOAL GRAY</button>
+            </div>
+          </div>
+          <div class="variant-group mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Size :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="M">M</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="L">L</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="XL">XL</button>
+            </div>
+          </div>
+          <div class="product-price text-2xl font-semibold mb-6">Rs. 1,599</div>
+          <div class="quantity-group flex items-center mb-6">
+            <label for="quantity1" class="text-sm font-medium text-gray-700 mr-4">Quantity :</label>
+            <button type="button" class="qty-btn-minus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">-</button>
+            <input type="number" id="quantity1" class="qty-input h-10 w-11 text-center bg-transparent focus:outline-none border-0 mx-2" value="1" min="1" readonly>
+            <button type="button" class="qty-btn-plus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">+</button>
+          </div>
+          <button class="add-to-cart-btn w-full bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-gray-700 transition duration-300" onclick="location.href='addtocart.html'">Add To Cart</button>
+        </div>
+      </section>
+
+      <!-- Product 2: Athleisure Tank -->
+      <section class="product-container grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div class="product-images grid grid-cols-1 sm:grid-cols-2 gap-4 lg:order-2">
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC01634.JPG" alt="Athleisure Tank Front" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC01642.JPG" alt="Athleisure Tank Side" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+        </div>
+        <div class="product-details lg:order-1">
+          <h2 class="text-3xl font-bold mb-4 product-name">Athleisure Tank</h2>
+          <div class="variant-group mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Color :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-1 text-sm" data-group="color" data-value="Black">BLACK</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-1 text-sm" data-group="color" data-value="White">WHITE</button>
+            </div>
+          </div>
+          <div class="variant-group mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Size :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="M">M</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="L">L</button>
+            </div>
+          </div>
+          <div class="product-price text-2xl font-semibold mb-6">Rs. 1,299</div>
+          <div class="quantity-group flex items-center mb-6">
+            <label for="quantity2" class="text-sm font-medium text-gray-700 mr-4">Quantity :</label>
+            <button type="button" class="qty-btn-minus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">-</button>
+            <input type="number" id="quantity2" class="qty-input h-10 w-11 text-center bg-transparent focus:outline-none border-0 mx-2" value="1" min="1" readonly>
+            <button type="button" class="qty-btn-plus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">+</button>
+          </div>
+          <button class="add-to-cart-btn w-full bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-gray-700 transition duration-300" onclick="location.href='addtocart.html'">Add To Cart</button>
+        </div>
+      </section>
+      <!-- Product 3: Oversized Long Sleeve Tee -->
+      <section class="product-container grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div class="product-images grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/Oversized Long Sleeve Tee (1).JPG" alt="Athleisure T-Shirt Front" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/Oversized Long Sleeve Tee.JPG" alt="Athleisure T-Shirt Back" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+        </div>
+        <div class="product-details">
+          <h2 class="text-3xl font-bold mb-4 product-name">Long Sleeve Tee</h2>
+          <div class="variant-group mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Color :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-1 text-sm" data-group="color" data-value="Black">BLACK</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-1 text-sm" data-group="color" data-value="Charcoal Gray">CHARCOAL GRAY</button>
+            </div>
+          </div>
+          <div class="variant-group mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Size :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="M">M</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="L">L</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="XL">XL</button>
+            </div>
+          </div>
+          <div class="product-price text-2xl font-semibold mb-6">Rs. 1,999</div>
+          <div class="quantity-group flex items-center mb-6">
+            <label for="quantity1" class="text-sm font-medium text-gray-700 mr-4">Quantity :</label>
+            <button type="button" class="qty-btn-minus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">-</button>
+            <input type="number" id="quantity1" class="qty-input h-10 w-11 text-center bg-transparent focus:outline-none border-0 mx-2" value="1" min="1" readonly>
+            <button type="button" class="qty-btn-plus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">+</button>
+          </div>
+          <button class="add-to-cart-btn w-full bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-gray-700 transition duration-300" onclick="location.href='addtocart.html'">Add To Cart</button>
+        </div>
+      </section>
+
+      <!-- Product 4: Oversized T-shirt-->
+      <section class="product-container grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div class="product-images grid grid-cols-1 sm:grid-cols-2 gap-4 lg:order-2">
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC01656.JPG" alt="Athleisure Tank Front" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC01622 2.JPG" alt="Athleisure Tank Side" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+        </div>
+        <div class="product-details lg:order-1">
+          <h2 class="text-3xl font-bold mb-4 product-name">Oversized T-shirt</h2>
+          <div class="variant-group mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Color :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-1 text-sm" data-group="color" data-value="Black">BLACK</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-1 text-sm" data-group="color" data-value="White">WHITE</button>
+            </div>
+          </div>
+          <div class="variant-group mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Size :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="M">M</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="L">L</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="L">XL</button>
+            </div>
+          </div>
+          <div class="product-price text-2xl font-semibold mb-6">Rs. 1,699</div>
+          <div class="quantity-group flex items-center mb-6">
+            <label for="quantity2" class="text-sm font-medium text-gray-700 mr-4">Quantity :</label>
+            <button type="button" class="qty-btn-minus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">-</button>
+            <input type="number" id="quantity2" class="qty-input h-10 w-11 text-center bg-transparent focus:outline-none border-0 mx-2" value="1" min="1" readonly>
+            <button type="button" class="qty-btn-plus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">+</button>
+          </div>
+          <button class="add-to-cart-btn w-full bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-gray-700 transition duration-300" onclick="location.href='addtocart.html'">Add To Cart</button>
+        </div>
+      </section>
+      <!-- Product 5: Athleisure Shorts  -->
+      <section class="product-container grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div class="product-images grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC02227-fotor-2025051219198.JPG" alt="Athleisure T-Shirt Front" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+          <img src="/Users/sarikmaharjan/FITCORE NEW/FITCORE 22.06.14/DSC02150-fotor-20250512191551 2.JPG" alt="Athleisure T-Shirt Back" class="rounded-lg shadow-lg w-full h-auto object-cover" />
+        </div>
+        <div class="product-details">
+          <h2 class="text-3xl font-bold mb-4 product-name">Athleisure Shorts</h2>
+          <div class="variant-group mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Color :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-1 text-sm" data-group="color" data-value="Black">BLACK</button>
+            </div>
+          </div>
+          <div class="variant-group mb-6">
+            <label class="block text-sm font-medium text-gray-700 mb-2">Size :</label>
+            <div class="flex space-x-2">
+              <button class="variant-btn active border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="M">M</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="L">L</button>
+              <button class="variant-btn border-2 border-gray-300 rounded-full px-4 py-2 text-sm" data-group="size" data-value="XL">XL</button>
+            </div>
+          </div>
+          <div class="product-price text-2xl font-semibold mb-6">Rs. 849</div>
+          <div class="quantity-group flex items-center mb-6">
+            <label for="quantity1" class="text-sm font-medium text-gray-700 mr-4">Quantity :</label>
+            <button type="button" class="qty-btn-minus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">-</button>
+            <input type="number" id="quantity1" class="qty-input h-10 w-11 text-center bg-transparent focus:outline-none border-0 mx-2" value="1" min="1" readonly>
+            <button type="button" class="qty-btn-plus h-10 w-10 bg-gray-200 rounded-full text-xl hover:bg-gray-200">+</button>
+          </div>
+          <button class="add-to-cart-btn w-full bg-gray-900 text-white py-3 rounded-full font-semibold hover:bg-gray-700 transition duration-300" onclick="location.href='addtocart.html'">Add To Cart</button>
+        </div>
+      </section>
+
+      <!-- Add more products here following the same structure -->
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="bg-gray-900 text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center">
+        <div class="footer-column">
+          <h4 class="font-bold mb-4">Category</h4>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">Products</a>
+          <a href="#" class="block hover:underline text-sm text-gray-400">Bestsellers</a>
+        </div>
+        <div class="footer-column">
+          <h4 class="font-bold mb-4">Pages</h4>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">About Us</a>
+          <a href="#" class="block hover:underline text-sm text-gray-400">Wishlist</a>
+        </div>
+        <div class="footer-column">
+          <h4 class="font-bold mb-4">Legals</h4>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">SHIPPING POLICY</a>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">REFUND POLICY</a>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400">PRIVACY POLICY</a>
+          <a href="#" class="block hover:underline text-sm text-gray-400">TERMS OF SERVICE</a>
+        </div>
+        <div class="footer-column">
+          <h4 class="font-bold mb-4">Socials</h4>
+          <a href="#" class="block hover:underline mb-3 text-sm text-gray-400" onclick="location.href='https://www.instagram.com/fitcoreathleisure?igsh=MXZrazd3cTB1NTE4Yg%3D%3D&utm_source=qr'">Instagram</a>
+          <a href="#" class="block hover:underline text-sm text-gray-400">Gmail</a>
+        </div>
+      </div>
+      <div class="text-center text-gray-500 text-sm mt-10 border-t border-gray-800 pt-6">
+        © 2024 FITCORE. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="hidden bg-green-500 text-white text-sm py-2 px-4 rounded-full shadow-lg">
+    Item added to cart!
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // --- Variant Selection Logic ---
+      const variantButtons = document.querySelectorAll('.variant-btn');
+      variantButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          // Find all buttons in the same group within the same product section
+          const parentSection = button.closest('.product-details');
+          const group = button.dataset.group;
+          const buttonsInGroup = parentSection.querySelectorAll(`.variant-btn[data-group="${group}"]`);
+          
+          // Remove 'active' class from all buttons in the group
+          buttonsInGroup.forEach(btn => btn.classList.remove('active'));
+          
+          // Add 'active' class to the clicked button
+          button.classList.add('active');
+        });
+      });
+
+      // --- Quantity Adjustment Logic ---
+      const productContainers = document.querySelectorAll('.product-container');
+      productContainers.forEach(container => {
+        const minusBtn = container.querySelector('.qty-btn-minus');
+        const plusBtn = container.querySelector('.qty-btn-plus');
+        const qtyInput = container.querySelector('.qty-input');
+
+        minusBtn.addEventListener('click', () => {
+          let currentValue = parseInt(qtyInput.value);
+          if (currentValue > 1) {
+            qtyInput.value = currentValue - 1;
+          }
+        });
+
+        plusBtn.addEventListener('click', () => {
+          let currentValue = parseInt(qtyInput.value);
+          qtyInput.value = currentValue + 1;
+        });
+      });
+      
+      // --- Add to Cart Logic ---
+      const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+      const toast = document.getElementById('toast-notification');
+      
+      addToCartButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const productDetails = button.closest('.product-details');
+          const productName = productDetails.querySelector('.product-name').textContent;
+          const selectedColor = productDetails.querySelector('.variant-btn[data-group="color"].active').dataset.value;
+          const selectedSize = productDetails.querySelector('.variant-btn[data-group="size"].active').dataset.value;
+          const quantity = productDetails.querySelector('.qty-input').value;
+
+          // Update and show the toast notification
+          toast.textContent = `Added ${productName} (${selectedColor} / ${selectedSize}) to cart!`;
+          toast.classList.remove('hidden');
+          toast.classList.add('opacity-100', 'visible');
+          
+          // Hide the toast after 3 seconds
+          setTimeout(() => {
+            toast.classList.add('hidden');
+            toast.classList.remove('opacity-100', 'visible');
+          }, 3000);
+
+          console.log({
+            product: productName,
+            color: selectedColor,
+            size: selectedSize,
+            quantity: quantity
+          });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

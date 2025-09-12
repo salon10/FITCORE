@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FITCORE - Checkout</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'couture-bold';
+            background-color: #f7f7f7;
+        }
+        /* Custom style for the logo font to be more impactful */
+        .font-logo {
+            font-weight: 700;
+            font-size: 3.5rem;
+            letter-spacing: 2.5px;
+            font-family: 'STRIGER';
+        }
+        /* Style for selected payment method */
+        .payment-method.selected {
+            border-color: #050303;
+            box-shadow: 0 0 0 2px #1a1a1a;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <div class="container mx-auto max-w-6xl p-4 sm:p-6 lg:p-8">
+        <!-- Header Logo -->
+        <header class="text-center py-8">
+            <h1 class="text-4xl sm:text-7xl font-logo text-black tracking-widest">FITCORE</h1>
+        </header>
+
+        <main>
+            <!-- Back to Checkout Link -->
+            <div class="mb-8">
+                <a href="#" class="flex items-center text-lg font-semibold text-gray-700 hover:text-black transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" onclick="location.href='index.html'">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    CHECKOUT
+                </a>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+
+                <!-- Left Column: Form -->
+                <div class="lg:col-span-3">
+                    <form id="checkout-form" novalidate>
+                        <!-- Your Information -->
+                        <section class="mb-8">
+                            <h2 class="text-sm font-bold uppercase text-gray-600 mb-4">Your Information</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="full_name" class="block text-xs font-semibold text-gray-500 mb-1">FULL NAME</label>
+                                    <input type="text" id="full_name" name="full_name" placeholder="ENTER YOUR NAME" class="w-full bg-gray-100 border border-gray-200 rounded-md p-3 text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold text-gray-500 mb-1">EMAIL</label>
+                                    <input type="email" id="email" name="email" placeholder="ENTER YOUR EMAIL" class="w-full bg-gray-100 border border-gray-200 rounded-md p-3 text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label for="phone_number" class="block text-xs font-semibold text-gray-500 mb-1">PHONE NUMBER</label>
+                                    <input type="tel" id="phone_number" name="phone_number" placeholder="ENTER YOUR PHONE NUMBER" class="w-full bg-gray-100 border border-gray-200 rounded-md p-3 text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Order Note -->
+                        <section class="mb-8">
+                             <label for="order_note" class="block text-xs font-semibold text-gray-500 mb-1">ORDER NOTE</label>
+                             <textarea id="order_note" name="order_note" rows="4" placeholder="ANY MESSAGE FOR US" class="w-full bg-gray-100 border border-gray-200 rounded-md p-3 text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition"></textarea>
+                        </section>
+
+                        <!-- Delivery Address -->
+                        <section class="mb-8">
+                            <h2 class="text-sm font-bold uppercase text-gray-600 mb-4">Delivery Address</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="address" class="block text-xs font-semibold text-gray-500 mb-1">ADDRESS</label>
+                                    <input type="text" id="address" name="address" placeholder="ENTER YOUR ADDRESS" class="w-full bg-gray-100 border border-gray-200 rounded-md p-3 text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+                                </div>
+                                <div>
+                                    <label for="exact_location" class="block text-xs font-semibold text-gray-500 mb-1">EXACT LOCATION</label>
+                                    <input type="text" id="exact_location" name="exact_location" placeholder="YOUR EXACT LOCATION" class="w-full bg-gray-100 border border-gray-200 rounded-md p-3 text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent transition">
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Payment Method -->
+                        <section>
+                            <h2 class="text-sm font-bold uppercase text-gray-600 mb-4">Payment Method</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Cash on Delivery -->
+                                <div id="cod-option" class="payment-method border-2 border-gray-200 rounded-lg p-4 text-center cursor-pointer transition selected">
+                                    <input type="radio" id="cod" name="payment_method" value="cod" class="hidden" checked>
+                                    <div class="flex flex-col items-center justify-center h-full">
+                                        <svg class="w-10 h-10 mb-2 text-gray-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125V14.25m-17.25 4.5v-9m17.25 9v-9m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V6.375m-14.25-3h11.25M12 1.5v5.25" />
+                                        </svg>
+                                        <span class="text-xs font-semibold text-gray-700">CASH ON DELIVERY</span>
+                                    </div>
+                                </div>
+                                <!-- QR Payment -->
+                                <div id="qr-option" class="payment-method border-2 border-gray-200 rounded-lg p-4 text-center cursor-pointer transition">
+                                     <input type="radio" id="qr" name="payment_method" value="qr" class="hidden">
+                                     <div class="flex flex-col items-center justify-center h-full">
+                                        <svg class="w-10 h-10 mb-2 text-gray-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5z" />
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 15.375a1.125 1.125 0 011.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5z" />
+                                        </svg>
+                                        <span class="text-xs font-semibold text-gray-700">QR PAYMENT</span>
+                                     </div>
+                                </div>
+                            </div>
+                        </section>
+                    </form>
+                </div>
+
+                <!-- Right Column: Order Details -->
+                <div class="lg:col-span-2">
+                     <div class="bg-gray-50 rounded-lg p-6 h-full border border-gray-200 flex flex-col">
+                        <h2 class="text-sm font-bold uppercase text-gray-600 mb-6">Order Details</h2>
+                        <div class="space-y-6 flex-grow">
+                            <!-- Order items -->
+                            <div class="flex items-center space-x-4">
+                                <img id="order-img" src="" alt="Product Image" class="w-16 h-16 rounded-md object-cover border border-gray-200">
+                                <div class="flex-grow">
+                                    <p id="order-name" class="font-semibold text-sm"></p>
+                                    <p class="text-xs text-gray-500">
+                                        Color: <span id="order-color"></span> |
+                                        Size: <span id="order-size"></span>
+                                    </p>    
+                                </div>
+                                <p class="text-xs text-gray-500">Qty: <span id="order-qty"></span></p>
+                            </div>
+                             <p id="order-price" class="font-semibold text-sm"></p>   
+                        </div>
+                        
+                        <!-- Totals section -->
+                        <div class="mt-auto">
+                            <hr class="my-4 border-t border-gray-200">
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center text-gray-600 text-sm">
+                                    <p>Subtotal</p>
+                                    <p class="font-medium"></p>
+                                </div>
+                                <div class="flex justify-between items-center text-gray-600 text-sm">
+                                    <p>Shipping</p>
+                                    <p class="font-medium"></p>
+                                </div>
+                            </div>
+                            <hr class="my-4 border-t border-gray-200">
+                            <div class="flex justify-between items-center font-bold text-lg">
+                                <p>Total</p>
+                                <p id="order-total"></p>
+                            </div>
+
+                            <!-- Form validation message area -->
+                            <div id="form-message" class="text-center text-sm my-4 hidden font-semibold"></div>
+
+                            <button type="submit" form="checkout-form" class="w-full bg-black text-white font-bold py-4 px-4 rounded-lg hover:bg-gray-800 transition-colors">
+                                PLACE ORDER
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- Payment Method Selection ---
+        const codOption = document.getElementById('cod-option');
+        const qrOption = document.getElementById('qr-option');
+        const codRadio = document.getElementById('cod');
+        const qrRadio = document.getElementById('qr');
+
+        codOption.addEventListener('click', () => {
+            codOption.classList.add('selected');
+            qrOption.classList.remove('selected');
+            codRadio.checked = true;
+        });
+
+        qrOption.addEventListener('click', () => {
+            qrOption.classList.add('selected');
+            codOption.classList.remove('selected');
+            qrRadio.checked = true;
+        });
+
+        // --- Form Validation ---
+        const checkoutForm = document.getElementById('checkout-form');
+        const formMessage = document.getElementById('form-message');
+        // Define required fields, excluding order_note
+        const requiredInputIds = ['full_name', 'email', 'phone_number', 'address', 'exact_location'];
+
+        checkoutForm.addEventListener('submit', function(event) {
+            // Always prevent default submission to handle validation via JS
+            event.preventDefault(); 
+
+            let isFormValid = true;
+            const invalidInputs = [];
+
+            // Reset previous error styling and messages
+            formMessage.classList.add('hidden');
+            formMessage.textContent = '';
+            requiredInputIds.forEach(id => {
+                const input = document.getElementById(id);
+                input.classList.remove('border-red-500', 'focus:ring-red-500');
+                input.classList.add('border-gray-200', 'focus:ring-black');
+            });
+
+            // Check each required field for a value
+            requiredInputIds.forEach(id => {
+                const input = document.getElementById(id);
+                if (input.value.trim() === '') {
+                    isFormValid = false;
+                    invalidInputs.push(input);
+                }
+            });
+
+            // Specifically validate the email format if it's not empty
+            const emailInput = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput.value.trim() !== '' && !emailRegex.test(emailInput.value.trim())) {
+                isFormValid = false;
+                if (!invalidInputs.includes(emailInput)) {
+                    invalidInputs.push(emailInput);
+                }
+                formMessage.textContent = 'Please enter a valid email address.';
+            }
+
+            // If the form is not valid, show errors
+            if (!isFormValid) {
+                // If no specific message is set (like for email), set a generic one
+                if (formMessage.textContent === '') {
+                    formMessage.textContent = 'Please fill in all the required fields.';
+                }
+                formMessage.className = 'text-center text-sm my-4 font-semibold text-red-600';
+                formMessage.classList.remove('hidden');
+
+                // Highlight all invalid fields
+                invalidInputs.forEach(input => {
+                    input.classList.add('border-red-500', 'focus:ring-red-500');
+                    input.classList.remove('border-gray-200', 'focus:ring-black');
+                });
+            } else {
+                // If the form is valid, show a success message
+                formMessage.textContent = 'Your order has been placed successfully!';
+                formMessage.className = 'text-center text-sm my-4 font-semibold text-green-600';
+                formMessage.classList.remove('hidden');
+                
+                console.log('Form is valid. Submitting...');
+                // In a real-world scenario, you would uncomment the next line to submit
+                // checkoutForm.submit(); 
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            const order = JSON.parse(localStorage.getItem('orderDetails'));
+            if (!order) return;
+        
+            document.getElementById('order-img').src = order.productImg;
+            document.getElementById('order-name').textContent = order.productName;
+            document.getElementById('order-color').textContent = order.selectedColor;
+            document.getElementById('order-size').textContent = order.selectedSize;
+            document.getElementById('order-qty').textContent = order.quantity;
+            document.getElementById('order-price').textContent = `Rs. ${order.price}`;
+            document.getElementById('order-total').textContent = `Rs. ${order.total}`;
+        });
+    </script>
+</body>
+</html>
